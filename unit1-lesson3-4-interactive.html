@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشرح التفاعلي: الدرس الثالث والرابع — الوحدة الأولى (تكنولوجيا 3ع)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1fb; --ink:#2d2a45; --muted:#6b6790;
+    --p1:#6c5ce7; --p1-d:#4834d4; --p2:#00b894; --p2-d:#019875;
+    --p3:#e17055; --p4:#0984e3; --p5:#e84393;
+    --amber:#fdcb6e; --card:#ffffff; --danger:#d63031;
+    --code-bg:#1e1b33; --border:#e4e0f7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.85; padding-bottom:40px}
+
+  /* Progress Bar & Sticky Nav */
+  .progress-wrap{position:fixed; top:0; left:0; right:0; height:4px; background:rgba(108,92,231,.15); z-index:1000}
+  .progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--p2),var(--p1),var(--p5)); transition:width .15s}
+  nav.topnav{
+    position:sticky; top:4px; z-index:900; max-width:960px; margin:10px auto 0; padding:8px 12px;
+    background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-radius:18px;
+    box-shadow:0 6px 24px rgba(45,42,69,.09); display:flex; gap:8px; overflow-x:auto; align-items:center;
+    border:1px solid var(--border);
+  }
+  nav.topnav a{
+    text-decoration:none; color:var(--ink); font-weight:700; font-size:.86rem; padding:6px 14px;
+    border-radius:999px; white-space:nowrap; transition:all .2s; background:#f7f5ff;
+  }
+  nav.topnav a:hover, nav.topnav a.active{background:var(--p1); color:#fff}
+
+  .wrap{max-width:960px; margin:0 auto; padding:16px}
+
+  /* Hero */
+  header.hero{
+    background:linear-gradient(135deg,#6c5ce7,#4834d4 60%,#341f97);
+    color:#fff; border-radius:26px; padding:38px 26px; text-align:center; margin:14px 0 28px;
+    box-shadow:0 12px 32px rgba(72,52,212,.3); position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:"🐍"; position:absolute; font-size:7rem; opacity:.08; left:18px; bottom:-18px; pointer-events:none;
+  }
+  header.hero .badge{
+    display:inline-block; background:rgba(255,255,255,.18); border-radius:999px;
+    padding:5px 18px; font-size:.85rem; font-weight:700; margin-bottom:12px;
+  }
+  header.hero h1{font-size:1.75rem; font-weight:900; margin-bottom:6px}
+  header.hero p{font-size:1rem; opacity:.92; max-width:650px; margin:0 auto}
+  .goals{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px;
+    margin-top:20px; text-align:right;
+  }
+  .goal-pill{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22);
+    border-radius:14px; padding:10px 14px; font-size:.86rem;
+  }
+
+  /* Section & Cards */
+  .part{
+    background:linear-gradient(135deg,#4834d4,#6c5ce7); color:#fff; border-radius:20px;
+    padding:18px 22px; font-weight:900; font-size:1.2rem; margin:34px 0 20px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    box-shadow:0 8px 22px rgba(72,52,212,.22);
+  }
+  .part.p-green{background:linear-gradient(135deg,#019875,#00b894); box-shadow:0 8px 22px rgba(0,184,148,.22)}
+  .part small{font-weight:600; font-size:.85rem; opacity:.9; background:rgba(255,255,255,.2); padding:3px 12px; border-radius:999px}
+
+  section{margin-bottom:36px; scroll-margin-top:76px}
+  h2.sec{font-size:1.25rem; font-weight:900; margin-bottom:8px; display:flex; align-items:center; gap:10px}
+  h2.sec .num{
+    background:var(--p1); color:#fff; width:36px; height:36px; border-radius:12px;
+    display:inline-flex; align-items:center; justify-content:center; font-size:1rem; flex:none;
+  }
+  h2.sec .num.g{background:var(--p2)}
+  .sub{color:var(--muted); margin-bottom:14px; font-size:.95rem}
+
+  .card{background:var(--card); border-radius:20px; padding:22px; box-shadow:0 5px 18px rgba(45,42,69,.06); margin-bottom:16px; border:1px solid var(--border)}
+  .def-card{border-right:6px solid var(--p1); font-size:1.03rem}
+  .def-card.g{border-right-color:var(--p2)}
+  .story{border-right:6px solid var(--amber); background:#fffdf7}
+  .tip{background:#f7f5ff; border-right:5px solid var(--p1); border-radius:14px; padding:13px 16px; margin:12px 0; font-size:.94rem}
+  .tip.warn{background:#fff5f5; border-right-color:var(--danger)}
+  .tip.ok{background:#edfff9; border-right-color:var(--p2)}
+
+  p code, li code, td code, span code, div.tip code, label code{
+    direction:ltr; unicode-bidi:isolate; background:#efecff; color:#4834d4;
+    border-radius:6px; padding:1px 7px; font-family:'Courier New',monospace; font-weight:700; font-size:.92em;
+  }
+
+  pre.code{
+    direction:ltr; text-align:left; background:var(--code-bg); color:#e8e6ff;
+    border-radius:16px; padding:16px 18px; font-family:'Courier New',monospace;
+    font-size:.92rem; line-height:1.75; overflow-x:auto; margin:12px 0;
+  }
+  .kw{color:#fdcb6e; font-weight:700}
+  .fn{color:#74b9ff}
+  .st{color:#55efc4}
+  .cm{color:#9a96bd}
+  .nu{color:#ff7675}
+
+  /* Interactive Flip Cards */
+  .grid-ops{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+  .flip{
+    cursor:pointer; border-radius:18px; padding:18px; color:#fff; min-height:155px;
+    transition:transform .2s, box-shadow .2s; position:relative; user-select:none;
+  }
+  .flip:hover{transform:translateY(-4px); box-shadow:0 10px 22px rgba(45,42,69,.15)}
+  .flip .icon{font-size:1.9rem}
+  .flip h3{font-size:1.05rem; margin:6px 0 2px; font-weight:900}
+  .flip .en{font-size:.85rem; opacity:.92; font-family:'Courier New',monospace; direction:ltr; display:inline-block; background:rgba(0,0,0,.18); padding:2px 8px; border-radius:8px}
+  .flip .more{display:none; margin-top:10px; font-size:.88rem; background:rgba(255,255,255,.18); border-radius:12px; padding:10px; line-height:1.6}
+  .flip.open .more{display:block; animation:fadeIn .25s}
+  .flip .tap{position:absolute; bottom:10px; left:14px; font-size:.72rem; opacity:.8}
+  .flip.open .tap{display:none}
+  .c1{background:linear-gradient(135deg,#6c5ce7,#4834d4)}
+  .c2{background:linear-gradient(135deg,#00b894,#019875)}
+  .c3{background:linear-gradient(135deg,#e17055,#d63031)}
+  .c4{background:linear-gradient(135deg,#0984e3,#0652dd)}
+  .c5{background:linear-gradient(135deg,#e84393,#b71540)}
+
+  /* Interactive Labs & Inputs */
+  .lab-box{background:#f9f8ff; border:2px solid #dcd6f7; border-radius:18px; padding:18px; margin-top:12px}
+  .lab-box.g{background:#f0fff9; border-color:#a3e9d6}
+  .controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px}
+  input.txt, select.txt{
+    font-family:inherit; font-size:.95rem; padding:9px 14px; border-radius:12px;
+    border:2px solid #cfc8f5; background:#fff; color:var(--ink); outline:none;
+  }
+  input.txt:focus, select.txt:focus{border-color:var(--p1)}
+  button.btn{
+    font-family:inherit; font-weight:700; border:none; border-radius:12px; padding:9px 18px;
+    font-size:.92rem; cursor:pointer; transition:transform .12s, opacity .15s; background:var(--p1); color:#fff;
+  }
+  button.btn:hover{opacity:.92}
+  button.btn:active{transform:scale(.96)}
+  button.btn.g{background:var(--p2)}
+  button.btn.r{background:var(--danger)}
+  button.btn.o{background:#fff; color:var(--p1); border:2px solid #cfc8f5}
+  button.btn.sm{padding:6px 12px; font-size:.82rem; border-radius:9px}
+
+  /* Index / Chip Strip */
+  .char-strip{display:flex; direction:ltr; justify-content:center; gap:10px; flex-wrap:wrap; margin:14px 0}
+  .char-cell{
+    min-width:62px; padding:8px 10px; border-radius:14px; background:#fff; border:2px solid #dcd6f7;
+    text-align:center; cursor:pointer; transition:all .2s; font-family:inherit; color:var(--ink);
+  }
+  .char-cell:hover{border-color:var(--p1); transform:translateY(-3px)}
+  .char-cell.on{background:var(--amber); border-color:#e67e22; transform:translateY(-6px) scale(1.06); box-shadow:0 8px 16px rgba(230,126,34,.2)}
+  .char-cell .ch{font-size:1.3rem; font-weight:900; font-family:'Courier New',monospace; display:block}
+  .char-cell .pos{font-size:.75rem; color:var(--p4); font-weight:700; display:block}
+  .char-cell .neg{font-size:.75rem; color:var(--p5); font-weight:700; display:block}
+
+  /* Tracer / Step-by-Step Player */
+  .tracer .row{display:flex; direction:ltr; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0; min-height:54px}
+  .tracer .chip{
+    min-width:50px; padding:6px 12px; border-radius:12px; background:#e7e4f8; font-weight:900;
+    text-align:center; transition:.25s; font-family:'Courier New',monospace; font-size:.95rem;
+  }
+  .tracer .chip.on{background:var(--amber); transform:translateY(-6px) scale(1.1); box-shadow:0 4px 12px rgba(253,203,110,.5)}
+  .tracer .lines{
+    direction:ltr; text-align:left; background:var(--code-bg); color:#e8e6ff; border-radius:14px;
+    padding:12px; font:700 .88rem/1.9 'Courier New',monospace; overflow-x:auto;
+  }
+  .tracer .lines div{white-space:pre; padding:1px 10px; border-radius:6px; transition:.2s}
+  .tracer .lines .now{background:#fdcb6e; color:#2d2a45}
+  .tracer .say{background:#efecff; border-radius:12px; padding:10px 14px; margin:10px 0; font-weight:700; min-height:46px}
+  .tracer .screen{
+    direction:ltr; text-align:left; background:#111827; color:#55efc4; border-radius:12px;
+    padding:10px 14px; min-height:44px; white-space:pre-wrap; font-family:'Courier New',monospace; font-size:.9rem;
+  }
+  .tracer-foot{display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; flex-wrap:wrap}
+
+  /* List Bag Animation */
+  .list-bag{display:flex; direction:ltr; justify-content:center; gap:10px; flex-wrap:wrap; margin:14px 0; min-height:66px; align-items:center}
+  .list-item{
+    background:#fff; border:2px solid var(--p2); border-radius:14px; padding:8px 14px;
+    font-weight:900; text-align:center; animation:pop .35s; position:relative;
+  }
+  .list-item small{display:block; font-size:.7rem; color:var(--muted); font-weight:600}
+  .list-item.bye{animation:bye .45s forwards}
+  .screen{
+    direction:ltr; text-align:left; background:#111827; color:#55efc4; border-radius:12px;
+    padding:10px 14px; min-height:42px; white-space:pre-wrap; font-family:'Courier New',monospace; font-size:.9rem;
+  }
+
+  /* Password Strength Meter */
+  .pw-checks{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:12px 0}
+  .pw-rule{
+    background:#fff; border:2px solid #e4e0f7; border-radius:12px; padding:10px 12px;
+    font-size:.88rem; display:flex; align-items:center; gap:8px; transition:.2s;
+  }
+  .pw-rule.pass{border-color:var(--p2); background:#eafff7; color:#016a50; font-weight:700}
+  .pw-meter{height:12px; border-radius:999px; background:#e4e0f7; overflow:hidden; margin:10px 0}
+  .pw-fill{height:100%; width:0%; transition:width .3s, background .3s; border-radius:999px}
+
+  /* Comparison Table */
+  table.cmp{width:100%; border-collapse:collapse; text-align:center; overflow:hidden; border-radius:14px}
+  table.cmp th, table.cmp td{padding:12px 10px; border-bottom:1px solid #eee; font-size:.94rem}
+  table.cmp th:first-child{background:#f7f5ff; color:var(--ink)}
+  table.cmp th:nth-child(2){background:#efecff; color:var(--p1-d)}
+  table.cmp th:nth-child(3){background:#e8fff7; color:var(--p2-d)}
+  table.cmp td:nth-child(2){background:#faf9ff}
+  table.cmp td:nth-child(3){background:#f5fffc}
+
+  /* Function Machine */
+  .machine{text-align:center; padding:10px}
+  .in-chip, .out-chip{display:inline-block; background:var(--amber); border-radius:999px; padding:5px 16px; font-weight:900; margin:4px; direction:ltr; font-family:'Courier New',monospace}
+  .m-box{width:230px; margin:10px auto; background:linear-gradient(135deg,#6c5ce7,#4834d4); color:#fff; border-radius:22px; padding:16px; font-weight:900; box-shadow:0 8px 20px rgba(108,92,231,.28)}
+  .gear{display:inline-block; font-size:2.2rem}
+  .out-chip{background:var(--p2); color:#fff; opacity:0}
+  .machine.run .in-chip{animation:drop .8s ease-in forwards}
+  .machine.run .gear{animation:spin .9s .6s 2 linear}
+  .machine.run .m-box{animation:shake .22s .7s 5}
+  .machine.run .out-chip{animation:pop .5s 1.9s both; opacity:1}
+
+  /* Scope Diagram */
+  .scope-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px}
+  @media(max-width:640px){.scope-grid{grid-template-columns:1fr}}
+  .scope-card{border-radius:16px; padding:14px; border:2px dashed}
+  .scope-local{border-color:var(--p2); background:#f0fff9}
+  .scope-global{border-color:var(--danger); background:#fff5f5}
+
+  /* Quiz */
+  .quiz-filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+  .q-tab{
+    font-family:inherit; font-weight:700; padding:7px 16px; border-radius:999px;
+    border:2px solid #dcd6f7; background:#fff; cursor:pointer; font-size:.88rem;
+  }
+  .q-tab.on{background:var(--p1); color:#fff; border-color:var(--p1)}
+  .q{background:#fff; border-radius:18px; padding:18px; margin-bottom:14px; box-shadow:0 4px 14px rgba(45,42,69,.05); border:1px solid var(--border)}
+  .q-meta{display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted); margin-bottom:6px; font-weight:700}
+  .q p{font-weight:700; margin-bottom:10px; font-size:.98rem}
+  .q pre.code{margin:8px 0 12px; font-size:.84rem; padding:12px}
+  .q .opts{display:flex; flex-wrap:wrap; gap:8px}
+  .q .opt{
+    font-family:inherit; font-size:.9rem; font-weight:600; padding:8px 16px; border-radius:999px;
+    border:2px solid #dcd6f7; background:#fff; cursor:pointer; transition:all .15s; color:var(--ink);
+  }
+  .q .opt:hover{border-color:var(--p1); background:#faf9ff}
+  .q .opt.right{background:var(--p2); border-color:var(--p2); color:#fff}
+  .q .opt.wrong{background:var(--danger); border-color:var(--danger); color:#fff}
+  .q .why{display:none; margin-top:10px; font-size:.86rem; color:#3d3861; background:#f7f5ff; border-radius:12px; padding:9px 14px; border-right:4px solid var(--p1)}
+  .q.answered .why{display:block; animation:fadeIn .2s}
+  .score-box{
+    text-align:center; font-size:1.15rem; font-weight:900; padding:20px; border-radius:20px;
+    background:linear-gradient(135deg,#fdcb6e,#f39c12); color:#4a3800; margin-top:16px;
+    display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+
+  .reveal{opacity:0; transform:translateY(20px); transition:.5s ease}
+  .reveal.in{opacity:1; transform:none}
+  @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+  @keyframes bye{to{transform:translateY(30px) scale(.3); opacity:0}}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+  @keyframes drop{to{transform:translateY(65px) scale(.2); opacity:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes shake{50%{transform:translateX(5px)}}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important; transition:none!important}}
+
+  footer{text-align:center; color:var(--muted); font-size:.85rem; margin-top:32px}
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="prog"></div></div>
+
+<nav class="topnav" aria-label="التنقل بين أقسام الدرس">
+  <a href="#intro">البداية</a>
+  <a href="#strings">1. السلاسل النصية</a>
+  <a href="#lists">2. القوائم</a>
+  <a href="#apps">3. التطبيقات العملية</a>
+  <a href="#functions">4. الدوال والمعاملات</a>
+  <a href="#circle">5. مساحة الدائرة و return</a>
+  <a href="#quiz-sec">6. اختبر نفسك (24 سؤال)</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero" id="intro">
+    <div class="badge">💻 الصف الثالث الإعدادي • الترم الأول • الوحدة الأولى</div>
+    <h1>الدرس الثالث والرابع في لغة Python</h1>
+    <p>ملف شرح وتطبيق تفاعلي كامل: السلاسل النصية <b>Strings</b>، القوائم <b>Lists</b>، والدوال ذات المعاملات <b>Functions &amp; Parameters</b></p>
+    <div class="goals">
+      <div class="goal-pill">🔤 فهم السلاسل النصية والوصول للحروف بالفهرس الموجب والسالب</div>
+      <div class="goal-pill">📦 استخدام القوائم والتعديل عليها بـ <code>append</code> و <code>remove</code></div>
+      <div class="goal-pill">🔐 تطبيق عملي: فحص قوة كلمة المرور واستخدام <code>break</code></div>
+      <div class="goal-pill">⚙️ إنشاء الدوال ذات المعاملات والتمييز بين <code>print</code> و <code>return</code></div>
+    </div>
+  </header>
+
+  <!-- ==================== PART 1: LESSON 3 ==================== -->
+  <div class="part" id="strings">
+    <span>الدرس الثالث: السلاسل النصية Strings والقوائم Lists</span>
+    <small>ص 31 – 42</small>
+  </div>
+
+  <!-- 1. Strings Intro -->
+  <section class="reveal">
+    <h2 class="sec"><span class="num">١</span>ما هي السلسلة النصية (String)؟</h2>
+    <p class="sub">في الدروس السابقة خزّنا قيمة واحدة في المتغير؛ الآن نتعامل مع النصوص الطويلة.</p>
+    <div class="card def-card">
+      <b>التعريف:</b> السلسلة النصية (String) هي مجموعة من <b>(حروف، أرقام، رموز)</b> داخل علامتي تنصيص مزدوجتين <code>" "</code> أو مفردتين <code>' '</code>.
+      <pre class="code"><span class="cm"># أمثلة على تعريف سلسلة نصية</span>
+name = <span class="st">"Ahmed"</span>
+code = <span class="st">'User_15!'</span></pre>
+    </div>
+    <div class="card story">
+      📿 <b>تخيلها كعِقد خرز:</b> كل خرزة تمثل حرفاً أو رقماً أو رمزاً، ومترتبة وراء بعضها. انتبه أن <code>"15"</code> بين علامتي تنصيص يُعامل كـ <b>نص</b> وليس رقماً!
+    </div>
+  </section>
+
+  <!-- 2. String Index Lab -->
+  <section class="reveal">
+    <h2 class="sec"><span class="num">٢</span>الوصول للحروف والترقيم (Index) + العمليات الأساسية</h2>
+    <p class="sub">في بايثون <b>العد دائماً يبدأ من صفر (0)</b> من اليسار، والترقيم السالب يبدأ من <code>-1</code> من اليمين (آخر حرف).</p>
+
+    <div class="card">
+      <div class="controls">
+        <label for="strInput"><b>جرّب بنفسك — اكتب نصاً:</b></label>
+        <input id="strInput" class="txt" dir="ltr" value="hello" maxlength="12" style="width:160px">
+        <button class="btn sm o" onclick="setStr('hello')">hello</button>
+        <button class="btn sm o" onclick="setStr('Python')">Python</button>
+        <button class="btn sm o" onclick="setStr('Ahmed')">Ahmed</button>
+      </div>
+      <p class="sub" style="margin-bottom:6px">اضغط على أي حرف لترى رقمه الموجب والسالب 👇</p>
+      <div class="char-strip" id="charStrip"></div>
+      <div class="tip ok" id="idxResult" dir="auto">اضغط على أي حرف بالأعلى لعرض طريقة الوصول إليه.</div>
+
+      <hr style="border:none; border-top:1px solid #eee; margin:16px 0">
+      <div class="controls">
+        <span><b>اختبر العمليات على النص الحالي:</b></span>
+        <button class="btn sm" onclick="runStrOp('len')">طول النص len()</button>
+        <button class="btn sm g" onclick="runStrOp('upper')">تكبير الحروف upper()</button>
+        <button class="btn sm o" onclick="runStrOp('lower')">تصغير lower()</button>
+        <input id="searchChar" class="txt" dir="ltr" value="h" maxlength="4" style="width:70px; text-align:center" placeholder="حرف">
+        <button class="btn sm" style="background:var(--p4)" onclick="runStrOp('in')">بحث (in)</button>
+      </div>
+      <div class="screen" id="strOpOut">len("hello") -> 5</div>
+    </div>
+
+    <div class="grid-ops">
+      <div class="flip c1" onclick="this.classList.toggle('open')">
+        <div class="icon">📏</div>
+        <h3>طول النص</h3>
+        <div class="en">len(text)</div>
+        <div class="more">تحسب عدد الحروف والمسافات في النص. مثال: <code>len("hello")</code> تُرجع <code>5</code>، و<code>len("Python")</code> تُرجع <code>6</code>.</div>
+        <span class="tap">اضغط للتفاصيل 👆</span>
+      </div>
+      <div class="flip c2" onclick="this.classList.toggle('open')">
+        <div class="icon">🎯</div>
+        <h3>الوصول لحرف</h3>
+        <div class="en">text[0] / text[-1]</div>
+        <div class="more"><code>text[0]</code> يجلب أول حرف (<code>h</code>)، و<code>text[1]</code> يجلب الثاني (<code>e</code>)، و<code>text[-1]</code> يجلب آخر حرف (<code>o</code>).</div>
+        <span class="tap">اضغط للتفاصيل 👆</span>
+      </div>
+      <div class="flip c3" onclick="this.classList.toggle('open')">
+        <div class="icon">🔍</div>
+        <h3>البحث في النص</h3>
+        <div class="en">"h" in text</div>
+        <div class="more">تتحقق من وجود الحرف داخل النص وتُرجع قيمة منطقية: <code>True</code> إذا وُجد أو <code>False</code> إذا لم يوجد.</div>
+        <span class="tap">اضغط للتفاصيل 👆</span>
+      </div>
+      <div class="flip c4" onclick="this.classList.toggle('open')">
+        <div class="icon">🔠</div>
+        <h3>تحويل الحروف</h3>
+        <div class="en">text.upper()</div>
+        <div class="more">تحول جميع حروف النص إلى حروف كبيرة (مثل <code>HELLO</code>). (عكسها <code>lower()</code> للحروف الصغيرة).</div>
+        <span class="tap">اضغط للتفاصيل 👆</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. For loop over String -->
+  <section class="reveal">
+    <h2 class="sec"><span class="num">٣</span>التكرار على حروف النص باستخدام <code>for</code></h2>
+    <p class="sub">يمكننا المرور على جميع حروف السلسلة النصية واحداً تلو الآخر بسهولة.</p>
+    <div class="card tracer" id="trStr"></div>
+  </section>
+
+  <!-- 4. Lists -->
+  <section class="reveal" id="lists">
+    <h2 class="sec"><span class="num g">٤</span>ثانياً: القوائم (Lists) وعملياتها</h2>
+    <div class="card def-card g">
+      <b>التعريف:</b> القائمة (List) هي مجموعة مرتبة من القيم داخل <b>قوسين مربعين <code>[ ]</code></b>، <b>قابلة للتعديل (Mutable)</b> بعد إنشائها، ويمكن أن تحتوي على أي نوع من البيانات (أرقام، نصوص، أعداد عشرية، قيم منطقية).
+      <pre class="code">numbers = [<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span>]
+names = [<span class="st">"Ahmed"</span>, <span class="st">"Ali"</span>, <span class="st">"Sara"</span>]
+items = [<span class="nu">1</span>, <span class="st">"two"</span>, <span class="nu">3.0</span>, <span class="kw">True</span>]  <span class="cm"># أنواع مختلفة في قائمة واحدة!</span></pre>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px">🎒 معمل القوائم التفاعلي (جرّب الإضافة والحذف والوصول)</h3>
+      <div class="list-bag" id="listBag"></div>
+      <div class="lab-box g">
+        <div class="controls">
+          <input id="listVal" class="txt" placeholder="اكتب اسماً أو قيمة (مثلاً: Alaa)" style="flex:1; min-width:170px">
+          <button class="btn g" onclick="listAppend()">append() إضافة للنهاية ➕</button>
+          <button class="btn r" onclick="listRemove()">remove() حذف عنصر ➖</button>
+          <button class="btn o" onclick="listReset()">إعادة ضبط ↺</button>
+        </div>
+        <div class="controls" style="margin-bottom:8px">
+          <label for="listIdx"><b>اختبر الوصول بالفهرس:</b></label>
+          <input id="listIdx" type="number" class="txt" value="0" style="width:80px; text-align:center" dir="ltr">
+          <button class="btn sm" onclick="listGet()">اعرض names[index]</button>
+          <button class="btn sm" style="background:var(--p4)" onclick="listLoop()">تشغيل حلقة for</button>
+        </div>
+        <div class="screen" id="listOut">names = ["Ahmed", "Ali", "Sara"]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. String vs List & list() -->
+  <section class="reveal">
+    <h2 class="sec"><span class="num">٥</span>الربط والفرق بين السلسلة النصية (String) والقائمة (List)</h2>
+    <div class="card">
+      <p style="margin-bottom:10px">يمكننا تحويل أي نص إلى قائمة من الحروف لتسهيل التعامل مع كل حرف باستخدام الدالة <code>list()</code>:</p>
+      <div class="lab-box" style="margin-bottom:16px">
+        <div class="controls">
+          <input id="splitInput" class="txt" dir="ltr" value="hello" maxlength="12" style="width:160px">
+          <button class="btn" onclick="runSplit()">تحويل بـ list(text) 🔄</button>
+        </div>
+        <div class="screen" id="splitOut">text = "hello" -> letters = ['h', 'e', 'l', 'l', 'o']</div>
+      </div>
+
+      <table class="cmp">
+        <thead>
+          <tr><th>الخاصية</th><th>القائمة (List)</th><th>السلسلة النصية (String)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>نوع البيانات</b></td><td>أي نوع (أرقام، نصوص، منطقي...)</td><td>حروف / نصوص</td></tr>
+          <tr><td><b>القابلية للتعديل</b></td><td>قابلة للتعديل (<code>Mutable</code>) ✏️</td><td>غير قابلة للتعديل (<code>Immutable</code>) 🔒</td></tr>
+          <tr><td><b>الإحاطة (الأقواس)</b></td><td><code>[ ]</code> قوسان مربعان</td><td><code>" "</code> أو <code>' '</code> علامتا تنصيص</td></tr>
+          <tr><td><b>تغيير عنصر</b></td><td>مسموح (إضافة / حذف / تعديل)</td><td>غير مسموح مباشرة</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. Practical Applications -->
+  <section class="reveal" id="apps">
+    <h2 class="sec"><span class="num">٦</span>التطبيقات العملية للدرس الثالث</h2>
+    <p class="sub">تطبيقان يربطان بين السلاسل النصية والقوائم والشروط والحلقات التكرارية.</p>
+
+    <!-- App 1: Password Strength -->
+    <div class="card">
+      <h3>🔐 التطبيق الأول (إثرائي): برنامج فحص قوة كلمة المرور</h3>
+      <p class="sub">الخوارزمية: ١. إدخال كلمة المرور ← ٢. تحويلها لقائمة حروف <code>list(password)</code> ← ٣. فحص ٤ شروط وحساب <code>score</code> ← ٤. عرض النتيجة.</p>
+      <div class="lab-box">
+        <div class="controls">
+          <label for="pwLab"><b>جرّب كلمة مرور:</b></label>
+          <input id="pwLab" class="txt" dir="ltr" value="Hello1@" placeholder="اكتب كلمة مرور..." style="flex:1; min-width:180px" oninput="checkPw()">
+          <button class="btn sm o" onclick="$('#pwLab').value='abc';checkPw()">abc</button>
+          <button class="btn sm o" onclick="$('#pwLab').value='Hello1';checkPw()">Hello1</button>
+          <button class="btn sm o" onclick="$('#pwLab').value='Hello1@2026';checkPw()">Hello1@2026</button>
+        </div>
+        <div class="pw-meter"><div class="pw-fill" id="pwFill"></div></div>
+        <div id="pwStatus" style="font-weight:900; margin-bottom:8px"></div>
+        <div class="pw-checks">
+          <div class="pw-rule" id="rLen"><span>⬜</span> الطول &gt;= 8 حروف</div>
+          <div class="pw-rule" id="rDig"><span>⬜</span> تحتوي على رقم (<code>isdigit</code>)</div>
+          <div class="pw-rule" id="rUpp"><span>⬜</span> حرف كبير (<code>isupper</code>)</div>
+          <div class="pw-rule" id="rSym"><span>⬜</span> رمز من <code>@#$%&amp;</code></div>
+        </div>
+        <div class="screen" id="pwChars">chars = ['H', 'e', 'l', 'l', 'o', '1', '@']</div>
+      </div>
+      <div class="tip">💡 <b>ما فائدة <code>break</code> في كل حلقة؟</b> التوقف فوراً عند <b>أول تحقق للشرط</b> وتجنب الفحص الزائد لباقي الحروف!</div>
+      <div class="tracer" id="trPw" style="margin-top:12px"></div>
+    </div>
+
+    <!-- App 2: Names starting with A -->
+    <div class="card">
+      <h3>📋 التطبيق الثاني: طباعة الأسماء التي تبدأ بحرف <code>"A"</code></h3>
+      <p class="sub">يمر البرنامج على قائمة الأسماء ويفحص الحرف الأول <code>name[0] == "A"</code>.</p>
+      <div class="tracer" id="trNames"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PART 2: LESSON 4 ==================== -->
+  <div class="part p-green" id="functions">
+    <span>الدرس الرابع: الدوال ذات المعاملات في لغة Python</span>
+    <small>ص 43 – 52</small>
+  </div>
+
+  <!-- 7. Functions & Parameters -->
+  <section class="reveal">
+    <h2 class="sec"><span class="num g">٧</span>ما هي الدالة (Function)؟ وما هي المعاملات (Parameters)؟</h2>
+    <div class="card def-card g">
+      <p><b>الدالة (Function):</b> هي مجموعة من التعليمات البرمجية نقوم بكتابتها <b>مرة واحدة</b>، ونستخدمها <b>عدة مرات</b> داخل البرنامج لتجنب تكرار الكود وتنظيمه.</p>
+      <p style="margin-top:8px"><b>المعاملات (Parameters):</b> متغيرات تُعرَّف عند إنشاء الدالة داخل الأقواس <code>( )</code> لاستقبال القيم التي ستعمل عليها الدالة.</p>
+      <p style="margin-top:8px"><b>الوسائط (Arguments):</b> القيم الفعلية التي نمررها للدالة وقت استدعائها، مثل <code>3</code> و <code>5</code> في <code>add_numbers(3, 5)</code>.</p>
+    </div>
+
+    <div class="card story">
+      🧮 <b>مثال من الحياة:</b> زر في الآلة الحاسبة ← تضغط عليه ← يعطيك النتيجة فوراً. الدالة في البرمجة تعمل بنفس الفكرة!
+    </div>
+
+    <!-- Interactive Function Machine -->
+    <div class="card">
+      <h3>⚙️ ماكينة الدالة التفاعلية: <code>add_numbers(a, b)</code></h3>
+      <pre class="code"><span class="kw">def</span> <span class="fn">add_numbers</span>(a, b):   <span class="cm"># a, b هما المعاملات (Parameters)</span>
+    result = a + b
+    <span class="fn">print</span>(result)
+
+<span class="fn">add_numbers</span>(<span class="nu">3</span>, <span class="nu">5</span>)        <span class="cm"># 3, 5 هما الوسائط (Arguments)</span></pre>
+      <div class="lab-box g">
+        <div class="controls" style="justify-content:center">
+          <label>a = <input id="fnA" type="number" class="txt" value="3" style="width:85px; text-align:center" dir="ltr"></label>
+          <label>b = <input id="fnB" type="number" class="txt" value="5" style="width:85px; text-align:center" dir="ltr"></label>
+          <button class="btn g" onclick="runMachine()">استدعاء الدالة ▶</button>
+          <button class="btn r sm" onclick="runMachineError()">جرّب استدعاء add_numbers(5) ❌</button>
+        </div>
+        <div class="machine" id="fnMachine">
+          <span class="in-chip">a = 3</span>
+          <span class="in-chip">b = 5</span>
+          <div class="m-box"><span class="gear">⚙️</span><div dir="ltr" id="mLabel">add_numbers(a, b)</div></div>
+          <span class="out-chip" id="mOut">8</span>
+        </div>
+        <div class="tip warn" id="fnErr" style="display:none; text-align:center">
+          ❌ <b>خطأ TypeError!</b> الدالة <code>add_numbers(a, b)</code> تتوقع معاملين، فلا يمكن استدعاؤها بقيمة واحدة <code>add_numbers(5)</code> فقط!
+        </div>
+      </div>
+    </div>
+
+    <div class="card tracer" id="trFn"></div>
+  </section>
+
+  <!-- 8. Circle Area, return vs print, Local Scope -->
+  <section class="reveal" id="circle">
+    <h2 class="sec"><span class="num g">٨</span>تطبيق حساب مساحة الدائرة + الفرق بين <code>print</code> و <code>return</code></h2>
+    <p class="sub">نربط بين الرياضيات والبرمجة: مساحة الدائرة = &pi; &times; نصف القطر &times; نصف القطر</p>
+
+    <div class="card">
+      <div class="controls" style="justify-content:center">
+        <button class="btn sm g" id="modeRetBtn" onclick="setCircleMode('return')">نسخة return (الأفضل ✅)</button>
+        <button class="btn sm o" id="modePrtBtn" onclick="setCircleMode('print')">نسخة print() فقط</button>
+      </div>
+      <pre class="code" id="circleCode"></pre>
+
+      <div class="lab-box g" style="text-align:center">
+        <label for="radSlider"><b>حرّك شريط نصف القطر (<code>radius</code>):</b> <span id="radVal" style="color:var(--p1-d); font-weight:900">5</span></label>
+        <input id="radSlider" type="range" min="1" max="10" value="5" style="width:100%; margin:10px 0; accent-color:var(--p2)" oninput="updateCircle(this.value)">
+        <svg viewBox="0 0 220 220" width="190" height="190" style="display:block; margin:4px auto">
+          <circle cx="110" cy="110" r="102" fill="none" stroke="#dcd6f7" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle id="svgCir" cx="110" cy="110" r="50" fill="rgba(108,92,231,.82)" style="transition:r .25s"/>
+          <line id="svgRad" x1="110" y1="110" x2="160" y2="110" stroke="#fdcb6e" stroke-width="3"/>
+          <text x="110" y="104" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold" id="svgTxt">r = 5</text>
+        </svg>
+        <div class="screen" id="circleOut" style="text-align:center"></div>
+      </div>
+
+      <table class="cmp" style="margin-top:16px">
+        <thead>
+          <tr><th>المقارنة</th><th>استخدام <code>print()</code> داخل الدالة</th><th>استخدام <code>return</code> داخل الدالة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>الوظيفة</b></td><td>تعرض النتيجة على الشاشة فقط</td><td>تُرجع القيمة إلى مكان الاستدعاء</td></tr>
+          <tr><td><b>التخزين في متغير</b></td><td>لا تُرجع قيمة قابلة للاستخدام (تُرجع <code>None</code>)</td><td>تُخزن في متغير مثل <code>result = circle_area(5)</code></td></tr>
+          <tr><td><b>استخدامها في عمليات أخرى</b></td><td>غير ممكن</td><td>ممكن! مثل: <code>multiply(4,5) + multiply(2,3)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Multiple return + Local Scope -->
+    <div class="card">
+      <h3>🔒 المتغير المحلي (Local Variable) وتعدد <code>return</code></h3>
+      <div class="scope-grid">
+        <div class="scope-card scope-local">
+          <h4>✅ داخل الدالة (نطاق محلي)</h4>
+          <p style="font-size:.9rem">المتغير <code>pi = 3.14</code> أو <code>x = 10</code> المُعرَّف داخل الدالة يعيش داخلها فقط ويمكن استخدامه فيها بحرية.</p>
+          <pre class="code" style="font-size:.82rem; margin:8px 0"><span class="kw">def</span> <span class="fn">max_number</span>(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> a  <span class="cm"># return أولى</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> b  <span class="cm"># return ثانية</span></pre>
+        </div>
+        <div class="scope-card scope-global">
+          <h4>❌ خارج الدالة (NameError)</h4>
+          <p style="font-size:.9rem">لا يمكن الوصول إلى المتغير المحلي <code>pi</code> أو <code>x</code> من خارج الدالة! تنفيذ <code>print(x)</code> خارج الدالة يسبب خطأ:</p>
+          <pre class="code" style="font-size:.82rem; margin:8px 0"><span class="kw">def</span> <span class="fn">test</span>():
+    x = <span class="nu">10</span>
+    <span class="kw">return</span> x
+<span class="fn">print</span>(x) <span class="cm"># ❌ NameError: x غير معرف خارج الدالة</span></pre>
+        </div>
+      </div>
+      <div class="tip" style="margin-top:14px">
+        💡 <b>نقاط مهمة للامتحان:</b>
+        <ul style="padding-right:20px; margin-top:4px">
+          <li>يمكن للدالة أن تحتوي على <b>معامل واحد أو أكثر</b> أو بدون معاملات.</li>
+          <li>يمكن استخدام <code>return</code> <b>أكثر من مرة</b> داخل نفس الدالة (مثل دالة المقارنة <code>max_number</code>).</li>
+          <li>لا يشترط أن تحتوي كل دالة على <code>return</code> لتعمل بشكل صحيح (يمكنها الاكتفاء بالطباعة).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card tracer" id="trRet"></div>
+  </section>
+
+  <!-- ==================== QUIZ SECTION ==================== -->
+  <section class="reveal" id="quiz-sec">
+    <h2 class="sec"><span class="num">٩</span>اختبر نفسك — أسئلة الكتاب المدرسي (٢٤ سؤالاً)</h2>
+    <p class="sub">أسئلة صح وخطأ واختيار من متعدد من تدريبات الدرس الثالث والرابع بالكتاب.</p>
+
+    <div class="quiz-filters">
+      <button class="q-tab on" onclick="filterQuiz('all',this)">الكل (24)</button>
+      <button class="q-tab" onclick="filterQuiz('l3',this)">الدرس الثالث: Strings &amp; Lists (12)</button>
+      <button class="q-tab" onclick="filterQuiz('l4',this)">الدرس الرابع: Functions (12)</button>
+      <button class="btn sm o" style="margin-right:auto" onclick="resetQuiz()">إعادة الاختبار ↺</button>
+    </div>
+
+    <div id="quizList"></div>
+
+    <div class="score-box">
+      <span id="scoreText">🎯 أجبت على 0 من 24 سؤال</span>
+      <span id="gradeBadge">ابدأ الحل لتظهر نتيجتك!</span>
+    </div>
+  </section>
+
+  <footer>
+    تم إعداد هذا الشرح التفاعلي وفق كتاب الكمبيوتر وتكنولوجيا المعلومات والاتصالات — الصف الثالث الإعدادي (الفصل الدراسي الأول 2026/2027)
+  </footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+/* Progress Bar + Active Nav */
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+  $('#prog').style.width = pct + '%';
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* 1. String Index Lab */
+let currentStr = 'hello';
+function renderStr(txt) {
+  currentStr = txt || 'hello';
+  const strip = $('#charStrip');
+  strip.innerHTML = '';
+  const chars = [...currentStr];
+  chars.forEach((c, i) => {
+    const neg = i - chars.length;
+    const btn = document.createElement('button');
+    btn.className = 'char-cell';
+    btn.innerHTML = `<span class="ch">${c === ' ' ? '␣' : c}</span><span class="pos">+${i}</span><span class="neg">${neg}</span>`;
+    btn.onclick = () => {
+      [...strip.children].forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+      $('#idxResult').innerHTML = `الحرف <code>"${c}"</code> هو رقم <b>${i + 1}</b>: <code dir="ltr">text[${i}] == "${c}"</code> وأيضاً بالسالب: <code dir="ltr">text[${neg}] == "${c}"</code>`;
+    };
+    strip.appendChild(btn);
+  });
+  $('#idxResult').textContent = `النص الحالي "${currentStr}" طوله ${chars.length} حروف — اضغط على أي حرف!`;
+}
+function setStr(v) { $('#strInput').value = v; renderStr(v); runStrOp('len'); }
+$('#strInput').addEventListener('input', e => renderStr(e.target.value));
+function runStrOp(op) {
+  const t = currentStr;
+  const out = $('#strOpOut');
+  if (op === 'len') out.textContent = `text = "${t}"\nprint(len(text))  # الناتج: ${[...t].length}`;
+  if (op === 'upper') out.textContent = `text = "${t}"\nprint(text.upper())  # الناتج: "${t.toUpperCase()}"`;
+  if (op === 'lower') out.textContent = `text = "${t}"\nprint(text.lower())  # الناتج: "${t.toLowerCase()}"`;
+  if (op === 'in') {
+    const ch = $('#searchChar').value;
+    const found = t.includes(ch);
+    out.textContent = `text = "${t}"\nprint("${ch}" in text)  # الناتج: ${found ? 'True' : 'False'}`;
+  }
+}
+renderStr('hello');
+
+/* Reusable Step-by-Step Tracer */
+function makeTracer(id, title, items, lines, steps) {
+  const box = $('#' + id);
+  box.innerHTML = `<h4 style="margin-bottom:8px">${title}</h4><div class="row"></div><div class="lines"></div><div class="say"></div><div class="screen"></div><div class="tracer-foot"><button class="btn">الخطوة التالية ▶</button><span class="sub" style="margin:0"></span></div>`;
+  const row = box.querySelector('.row'), lBox = box.querySelector('.lines'), say = box.querySelector('.say'), scr = box.querySelector('.screen'), btn = box.querySelector('button'), stepLbl = box.querySelector('.tracer-foot span');
+  if (!items.length) row.style.display = 'none';
+  items.forEach(t => { const d = document.createElement('div'); d.className = 'chip'; d.textContent = t; row.appendChild(d); });
+  lines.forEach(t => { const d = document.createElement('div'); d.textContent = t; lBox.appendChild(d); });
+  let idx = -1;
+  function render() {
+    const s = steps[idx];
+    [...lBox.children].forEach((d, i) => d.classList.toggle('now', !!s && i === s[0]));
+    [...row.children].forEach((d, i) => d.classList.toggle('on', !!s && i === s[3]));
+    say.textContent = s ? s[1] : 'اضغط "الخطوة التالية" لتتبع تنفيذ الكود سطراً بسطر 👇';
+    scr.textContent = steps.slice(0, idx + 1).map(x => x[2]).filter(Boolean).join('\n') || '# شاشة المخرجات (Output)';
+    stepLbl.textContent = idx < 0 ? `جاهز (${steps.length} خطوات)` : `خطوة ${idx + 1} من ${steps.length}`;
+    btn.textContent = idx === steps.length - 1 ? 'إعادة من الأول 🔁' : 'الخطوة التالية ▶';
+  }
+  btn.onclick = () => { idx = (idx === steps.length - 1) ? -1 : idx + 1; render(); };
+  render();
+}
+
+/* Tracer 1: String for loop */
+const sSteps = [];
+[...'hello'].forEach((c, i) => sSteps.push([0, `اللفة ${i + 1}: يأخذ المتغير letter الحرف "${c}"`, '', i], [1, `يطبع قيمة letter وهي "${c}"`, c, i]));
+makeTracer('trStr', '🎬 محاكي الحلقة التكرارية على النص', [...'hello'], ['for letter in "hello":', '    print(letter)'], sSteps);
+
+/* 2. List Lab */
+let bag = ['Ahmed', 'Ali', 'Sara'];
+function drawBag(msg) {
+  const el = $('#listBag');
+  el.innerHTML = '';
+  bag.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'list-item';
+    d.innerHTML = `${item}<small>Index: ${i} | ${i - bag.length}</small>`;
+    el.appendChild(d);
+  });
+  if (msg) $('#listOut').textContent = msg;
+  else $('#listOut').textContent = 'names = ' + JSON.stringify(bag);
+}
+function listAppend() {
+  const v = $('#listVal').value.trim() || 'Omar';
+  bag.push(v);
+  $('#listVal').value = '';
+  drawBag(`names.append("${v}")\nnames = ${JSON.stringify(bag)}`);
+}
+function listRemove() {
+  const v = $('#listVal').value.trim() || (bag.length ? bag[bag.length - 1] : '');
+  const i = bag.indexOf(v);
+  if (i === -1) {
+    $('#listOut').textContent = `❌ ValueError: "${v}" غير موجودة في القائمة!`;
+    return;
+  }
+  const el = $('#listBag').children[i];
+  if (el) el.classList.add('bye');
+  setTimeout(() => {
+    bag.splice(i, 1);
+    $('#listVal').value = '';
+    drawBag(`names.remove("${v}")\nnames = ${JSON.stringify(bag)}`);
+  }, 350);
+}
+function listReset() { bag = ['Ahmed', 'Ali', 'Sara']; drawBag(); }
+function listGet() {
+  const i = parseInt($('#listIdx').value, 10);
+  const real = i < 0 ? bag.length + i : i;
+  if (isNaN(i) || real < 0 || real >= bag.length) {
+    $('#listOut').textContent = `❌ IndexError: الفهرس [${i}] خارج حدود القائمة (الطول = ${bag.length})`;
+  } else {
+    $('#listOut').textContent = `names[${i}] -> "${bag[real]}"`;
+  }
+}
+function listLoop() {
+  $('#listOut').textContent = bag.map((x, i) => `# لفة ${i + 1}: ${x}`).join('\n');
+}
+drawBag();
+
+/* 3. list(text) Converter */
+function runSplit() {
+  const t = $('#splitInput').value || 'hello';
+  $('#splitOut').textContent = `text = "${t}"\nletters = list(text)\nprint(letters)  # ${JSON.stringify([...t])}`;
+}
+
+/* 4. Password Strength Lab + Tracer */
+function checkPw() {
+  const pw = $('#pwLab').value;
+  const chars = [...pw];
+  const hasLen = chars.length >= 8;
+  const hasDig = chars.some(c => /\d/.test(c));
+  const hasUpp = chars.some(c => /[A-Z]/.test(c));
+  const hasSym = chars.some(c => '@#$%&'.includes(c));
+  const score = (hasLen ? 1 : 0) + (hasDig ? 1 : 0) + (hasUpp ? 1 : 0) + (hasSym ? 1 : 0);
+
+  const setRule = (id, ok) => {
+    const el = $('#' + id);
+    el.classList.toggle('pass', ok);
+    el.querySelector('span').textContent = ok ? '✅' : '⬜';
+  };
+  setRule('rLen', hasLen);
+  setRule('rDig', hasDig);
+  setRule('rUpp', hasUpp);
+  setRule('rSym', hasSym);
+
+  const fill = $('#pwFill');
+  fill.style.width = (score * 25) + '%';
+  let label = 'Weak (ضعيفة)', color = '#d63031';
+  if (score === 4) { label = 'Very Strong (قوية جداً)'; color = '#00b894'; }
+  else if (score === 3) { label = 'Strong (قوية)'; color = '#0984e3'; }
+  else if (score === 2) { label = 'Medium (متوسطة)'; color = '#f39c12'; }
+  fill.style.background = color;
+  $('#pwStatus').innerHTML = `النقاط (<code>score</code>) = ${score} / 4 ← النتيجة: <span style="color:${color}">${label}</span>`;
+  $('#pwChars').textContent = `chars = ${JSON.stringify(chars)}`;
+}
+checkPw();
+
+makeTracer('trPw', '🎬 تتبع حلقة فحص الرموز واستخدام break (مثال صفحة 42)', [...'Hello1'], [
+  'password = "Hello1"',
+  'symbols = "@#$%&"',
+  'score = 0',
+  'if len(password) >= 6:',
+  '    score += 1',
+  'for ch in password:',
+  '    if ch in symbols:',
+  '        score += 1',
+  '        break',
+  'print(score)'
+], [
+  [0, 'نخزن كلمة المرور "Hello1" (طولها 6 حروف)', '', -1],
+  [2, 'نبدأ العد من score = 0', '', -1],
+  [3, 'هل len(password) >= 6؟ نعم (6 >= 6) ✅', '', -1],
+  [4, 'يزيد score بمقدار 1 ليصبح 1', '', -1],
+  [5, 'نبدأ فحص كل حرف: ch = "H" ثم "e" ثم "l" ثم "l" ثم "o" ثم "1"', '', 0],
+  [6, 'هل أي حرف منها موجود في "@#$%&"؟ لا ❌', '', 5],
+  [9, 'تنتهي الحلقة ونطبع score وتكون النتيجة 1', '1', -1]
+]);
+
+/* Tracer 3: Names starting with A */
+const nList = ['Ahmed', 'Ali', 'Sara', 'Alaa'];
+const nSteps = [[0, 'إنشاء قائمة الأسماء الأربعة', '', -1]];
+nList.forEach((nm, i) => {
+  const ok = nm[0] === 'A';
+  nSteps.push([1, `نأخذ الاسم: name = "${nm}"`, '', i]);
+  nSteps.push([2, `نفحص أول حرف: name[0] == "${nm[0]}" ← ${ok ? 'يساوي A ✅' : 'لا يساوي A ❌ نتجاهله'}`, '', i]);
+  if (ok) nSteps.push([3, `نطبع "${nm}"`, nm, i]);
+});
+makeTracer('trNames', '🎬 محاكي طباعة الأسماء التي تبدأ بحرف A', nList, [
+  'names = ["Ahmed", "Ali", "Sara", "Alaa"]',
+  'for name in names:',
+  '    if name[0] == "A":',
+  '        print(name)'
+], nSteps);
+
+/* 5. Function Machine + Tracer */
+function runMachine() {
+  $('#fnErr').style.display = 'none';
+  const a = Number($('#fnA').value) || 0;
+  const b = Number($('#fnB').value) || 0;
+  const m = $('#fnMachine');
+  m.classList.remove('run');
+  void m.offsetWidth;
+  const chips = m.querySelectorAll('.in-chip');
+  chips[0].textContent = 'a = ' + a;
+  chips[1].textContent = 'b = ' + b;
+  $('#mLabel').textContent = `add_numbers(${a}, ${b})`;
+  $('#mOut').textContent = a + b;
+  m.classList.add('run');
+}
+function runMachineError() {
+  $('#fnMachine').classList.remove('run');
+  $('#fnErr').style.display = 'block';
+}
+
+makeTracer('trFn', '🎬 كيف ينفذ بايثون الدالة خطوة بخطوة؟', [], [
+  'def add_numbers(a, b):',
+  '    result = a + b',
+  '    print(result)',
+  'add_numbers(3, 5)'
+], [
+  [0, 'بايثون يقرأ تعريف الدالة def ويحفظها في الذاكرة دون تنفيذها بعد!', ''],
+  [3, 'وصلنا لسطر الاستدعاء add_numbers(3, 5) — نرسل القيم 3 و 5 للدالة', ''],
+  [0, 'تستقبل الدالة القيم: a = 3 و b = 5', ''],
+  [1, 'تنفيذ الحساب: result = 3 + 5 = 8', ''],
+  [2, 'طباعة الناتج 8 على الشاشة', '8']
+]);
+
+/* 6. Circle Area Lab */
+let cMode = 'return';
+function setCircleMode(mode) {
+  cMode = mode;
+  $('#modeRetBtn').className = mode === 'return' ? 'btn sm g' : 'btn sm o';
+  $('#modePrtBtn').className = mode === 'print' ? 'btn sm g' : 'btn sm o';
+  if (mode === 'return') {
+    $('#circleCode').innerHTML = `<span class="kw">def</span> <span class="fn">circle_area</span>(radius):
+    pi = <span class="nu">3.14</span>
+    area = pi * radius * radius
+    <span class="kw">return</span> area
+
+result = <span class="fn">circle_area</span>(<span id="cArg1">${$('#radSlider').value}</span>)
+<span class="fn">print</span>(result)`;
+  } else {
+    $('#circleCode').innerHTML = `<span class="kw">def</span> <span class="fn">circle_area</span>(radius):
+    pi = <span class="nu">3.14</span>
+    area = pi * radius * radius
+    <span class="fn">print</span>(<span class="st">"Area ="</span>, area)
+
+<span class="fn">circle_area</span>(<span id="cArg1">${$('#radSlider').value}</span>)`;
+  }
+  updateCircle($('#radSlider').value);
+}
+function updateCircle(r) {
+  r = Number(r);
+  $('#radVal').textContent = r;
+  $('#svgCir').setAttribute('r', r * 9.5);
+  $('#svgRad').setAttribute('x2', 110 + r * 9.5);
+  $('#svgTxt').textContent = 'r = ' + r;
+  const argSpan = $('#cArg1');
+  if (argSpan) argSpan.textContent = r;
+  const ans = +(3.14 * r * r).toFixed(2);
+  if (cMode === 'return') {
+    $('#circleOut').textContent = `result = circle_area(${r})  # تم تخزين ${ans} في result\nprint(result) -> ${ans}`;
+  } else {
+    $('#circleOut').textContent = `Area = ${ans}   (مطبوعة على الشاشة فقط ولا تُخزّن في متغير)`;
+  }
+}
+setCircleMode('return');
+
+makeTracer('trRet', '🎬 مقارنة تنفيذ return وتخزين النتائج في متغيرات (سؤال 19 صفحة 52)', [], [
+  'def multiply(a, b):',
+  '    return a * b',
+  'x = multiply(4, 5)',
+  'y = multiply(2, 3)',
+  'print(x + y)'
+], [
+  [0, 'حفظ الدالة multiply في الذاكرة', ''],
+  [2, 'استدعاء multiply(4, 5) فتُرجع 20 وتُخزّن في x', ''],
+  [3, 'استدعاء multiply(2, 3) فتُرجع 6 وتُخزّن في y', ''],
+  [4, 'جمع المتغيرين x + y = 20 + 6 وطباعة الناتج 26', '26']
+]);
+
+/* 7. Comprehensive 24-Question Quiz from Textbook */
+const QUIZ = [
+  // Lesson 3 (12 questions)
+  {cat:'l3', type:'صح أم خطأ', q:'السلسلة النصية (String) هي مجموعة من الحروف والأرقام والرموز داخل علامتي تنصيص.', opts:['صح ✅','خطأ ❌'], ans:0, why:'نعم، وتُكتب بين " " أو \' \'.'},
+  {cat:'l3', type:'صح أم خطأ', q:'العد داخل السلسلة النصية يبدأ من الرقم 1 وليس من صفر.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! العد في بايثون يبدأ دائماً من صفر (0).'},
+  {cat:'l3', type:'صح أم خطأ', q:'في السلسلة النصية "hello"، فإن text[1] يُرجع الحرف "h".', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! text[0] هي "h"، أما text[1] فترجع "e".'},
+  {cat:'l3', type:'صح أم خطأ', q:'السلسلة النصية قابلة للتعديل (Mutable) بعد إنشائها.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! السلسلة النصية غير قابلة للتعديل (Immutable)، أما القائمة (List) فهي Mutable.'},
+  {cat:'l3', type:'صح أم خطأ', q:'عملية البحث داخل النص باستخدام in تُرجع إما True أو False.', opts:['صح ✅','خطأ ❌'], ans:0, why:'صح، مثال: "h" in "hello" تُرجع True.'},
+  {cat:'l3', type:'صح أم خطأ', q:'دالة upper() تُحوّل جميع حروف السلسلة النصية إلى حروف صغيرة.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! upper() تحوّل إلى حروف كبيرة، أما lower() فللحروف الصغيرة.'},
+  {cat:'l3', type:'اختيار من متعدد', q:'ما النتيجة المتوقعة للكود التالي؟', code:'text = "Python"\nprint(len(text))', opts:['5','6','7','خطأ في البرنامج'], ans:1, why:'كلمة Python مكونة من 6 حروف.'},
+  {cat:'l3', type:'اختيار من متعدد', q:'ما النتيجة المتوقعة للكود التالي؟', code:'text = "hello"\nprint(text[-1])', opts:['"h"','"e"','"l"','"o"'], ans:3, why:'الفهرس السالب -1 يشير إلى آخر حرف من اليمين وهو "o".'},
+  {cat:'l3', type:'اختيار من متعدد', q:'أي من الأقواس التالية يُستخدم لإحاطة القائمة (List) في بايثون؟', opts:['( ) أقواس دائرية','{ } أقواس معقوفة','[ ] أقواس مربعة','" " علامتا تنصيص'], ans:2, why:'القوائم تُحاط دائماً بأقواس مربعة [ ].'},
+  {cat:'l3', type:'اختيار من متعدد', q:'في القائمة numbers = [10, 20, 30, 40]، ما القيمة التي تُرجعها numbers[2]؟', opts:['10','20','30','40'], ans:2, why:'0 -> 10، 1 -> 20، 2 -> 30.'},
+  {cat:'l3', type:'اختيار من متعدد', q:'ما النتيجة المتوقعة للكود التالي؟', code:'names = ["Ahmed", "Ali", "Sara", "Alaa"]\nfor name in names:\n    if name[0] == "A":\n        print(name)', opts:['Sara, Alaa','Ahmed, Ali, Alaa','Ahmed فقط','جميع الأسماء'], ans:1, why:'تُطبع كل الأسماء التي يبدأ أول حرف فيها بـ A.'},
+  {cat:'l3', type:'اختيار من متعدد', q:'في القائمة items = [1, "two", 3.0, True]، أي خاصية تُظهرها هذه القائمة؟', opts:['تحتوي على أرقام فقط','تحتوي على نصوص فقط','يمكن أن تحتوي على أنواع مختلفة من البيانات','لا تحتوي على قيم منطقية'], ans:2, why:'القائمة في بايثون مرنة وتقبل أنواع بيانات متنوعة معاً.'},
+
+  // Lesson 4 (12 questions)
+  {cat:'l4', type:'صح أم خطأ', q:'المعاملات (Parameters) هي قيم تُرجعها الدالة بعد تنفيذها.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! المعاملات هي قيم نرسلها (ندخلها) إلى الدالة لتعمل عليها.'},
+  {cat:'l4', type:'صح أم خطأ', q:'الدالة يمكن أن تحتوي على معامل واحد فقط كحد أقصى.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! يمكن للدالة أن تحتوي على معامل أو أكثر مثل add_numbers(a, b) أو بدون معاملات.'},
+  {cat:'l4', type:'صح أم خطأ', q:'الدالة التي تستخدم print() داخلها تُرجع قيمة يمكن تخزينها في متغير.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! print() تعرض على الشاشة فقط، أما return فهي التي تُرجع قيمة للتخزين.'},
+  {cat:'l4', type:'صح أم خطأ', q:'المتغير pi = 3.14 داخل دالة circle_area يمكن الوصول إليه من خارج الدالة.', opts:['صح ✅','خطأ ❌'], ans:1, why:'خطأ! المتغير داخل الدالة متغير محلي (Local) ولا يُرى من خارجها.'},
+  {cat:'l4', type:'صح أم خطأ', q:'يمكن استخدام return أكثر من مرة داخل نفس الدالة.', opts:['صح ✅','خطأ ❌'], ans:0, why:'صح! مثل استخدام return في فرع if و return في فرع else.'},
+  {cat:'l4', type:'اختيار من متعدد', q:'أي كلمة مفتاحية تُستخدم لتعريف الدالة في بايثون؟', opts:['function','define','def','func'], ans:2, why:'نبدأ تعريف أي دالة بالكلمة المفتاحية def.'},
+  {cat:'l4', type:'اختيار من متعدد', q:'في الاستدعاء add_numbers(3, 5)، ما اسم القيم 3 و 5؟', opts:['Parameters','Arguments','Variables','Constants'], ans:1, why:'القيم الفعلية الممررة عند استدعاء الدالة تُسمى الوسائط (Arguments).'},
+  {cat:'l4', type:'اختيار من متعدد', q:'إذا استُدعيت الدالة circle_area(10) حيث pi = 3.14، ما النتيجة المتوقعة؟', opts:['31.4','78.5','314.0','628.0'], ans:2, why:'3.14 × 10 × 10 = 314.0.'},
+  {cat:'l4', type:'اختيار من متعدد', q:'ما الخطأ في الكود التالي؟', code:'def add(a, b):\n    return a + b\nresult = add(5)', opts:['خطأ في كتابة def','نقص معامل (قيمة واحدة بدلاً من قيمتين)','خطأ في استخدام return','لا يوجد خطأ'], ans:1, why:'الدالة تطلب قيمتين (a, b) وتم تمرير قيمة واحدة فقط.'},
+  {cat:'l4', type:'اختيار من متعدد', q:'ما النتيجة المتوقعة للكود التالي؟', code:'def test():\n    x = 10\n    return x\nprint(x)', opts:['10','خطأ NameError لأن x غير معرف خارج الدالة','None','0'], ans:1, why:'x متغير محلي داخل test() ولا يمكن طباعته مباشرة من خارجها.'},
+  {cat:'l4', type:'اختيار من متعدد', q:'ما النتيجة المتوقعة للكود التالي؟', code:'def max_number(a, b):\n    if a > b:\n        return a\n    else:\n        return b\nprint(max_number(7, 3))', opts:['3','7','10','False'], ans:1, why:'لأن 7 > 3 يتحقق الشرط فتُرجع الدالة 7.'},
+  {cat:'l4', type:'اختيار من متعدد', q:'ما الفائدة الرئيسية لاستخدام الدوال ذات المعاملات؟', opts:['جعل البرنامج أطول','إنشاء متغيرات عالمية فقط','تجنب تكرار الكود وتنظيم البرنامج وجعله قابلاً لإعادة الاستخدام','إزالة الحاجة للمتغيرات'], ans:2, why:'تنظيم الكود ومنع التكرار وإعادة الاستخدام مع قيم مختلفة.'}
+];
+
+let answered = {}, rightCount = 0, currentFilter = 'all';
+function renderQuiz() {
+  const host = $('#quizList');
+  host.innerHTML = '';
+  QUIZ.forEach((item, idx) => {
+    if (currentFilter !== 'all' && item.cat !== currentFilter) return;
+    const card = document.createElement('div');
+    card.className = 'q' + (answered[idx] !== undefined ? ' answered' : '');
+    const lessonTag = item.cat === 'l3' ? 'الدرس الثالث' : 'الدرس الرابع';
+    card.innerHTML = `<div class="q-meta"><span>سؤال ${idx + 1} • ${lessonTag}</span><span>${item.type}</span></div><p>${item.q}</p>${item.code ? `<pre class="code">${item.code}</pre>` : ''}<div class="opts"></div><div class="why">💡 ${item.why}</div>`;
+    const optsBox = card.querySelector('.opts');
+    item.opts.forEach((optTxt, j) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.dir = 'auto';
+      b.textContent = optTxt;
+      if (answered[idx] !== undefined) {
+        if (j === item.ans) b.classList.add('right');
+        else if (j === answered[idx]) b.classList.add('wrong');
+      }
+      b.onclick = () => {
+        if (answered[idx] !== undefined) return;
+        answered[idx] = j;
+        if (j === item.ans) rightCount++;
+        card.classList.add('answered');
+        optsBox.children[item.ans].classList.add('right');
+        if (j !== item.ans) b.classList.add('wrong');
+        updateScore();
+      };
+      optsBox.appendChild(b);
+    });
+    host.appendChild(card);
+  });
+}
+function updateScore() {
+  const totalDone = Object.keys(answered).length;
+  $('#scoreText').textContent = `🎯 أجبت على ${totalDone} من ${QUIZ.length} سؤال (صحيح: ${rightCount})`;
+  if (totalDone === 0) $('#gradeBadge').textContent = 'ابدأ الحل لتظهر نتيجتك!';
+  else if (totalDone === QUIZ.length) {
+    const pct = Math.round((rightCount / QUIZ.length) * 100);
+    $('#gradeBadge').textContent = `🏆 نتيجتك النهائية: ${rightCount}/${QUIZ.length} (${pct}%)`;
+  } else {
+    $('#gradeBadge').textContent = `مستمر بشكل رائع!`;
+  }
+}
+function filterQuiz(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.q-tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderQuiz();
+}
+function resetQuiz() { answered = {}; rightCount = 0; renderQuiz(); updateScore(); }
+renderQuiz();
+</script>
+</body>
+</html>
